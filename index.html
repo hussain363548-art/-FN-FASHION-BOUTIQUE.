@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWW.FASHION BOUTIQUE.COM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .font-geist { font-family: 'Geist', sans-serif; }
+        ::selection { background: WHITE; color: #dc1ff9; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        @keyframes reveal-left {
+            from { opacity: 0; transform: translateX(-40px); filter: blur(8px); }
+            to { opacity: 1; transform: translateX(0); filter: blur(0); }
+        }
+        @keyframes reveal-right {
+            from { opacity: 0; transform: translateX(40px); filter: blur(8px); }
+            to { opacity: 1; transform: translateX(0); filter: blur(0); }
+        }
+        @keyframes reveal-scale {
+            from { opacity: 0; transform: scale(0.9); filter: blur(8px); }
+            to { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px WHITE; }
+            50% { box-shadow: 0 0 40px rgba(245, 31, 249, 0.3); }
+        }
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes spin-slow {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes counter {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .animate-reveal { animation: reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        .animate-reveal-left { animation: reveal-left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        .animate-reveal-right { animation: reveal-right 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        .animate-reveal-scale { animation: reveal-scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .animate-marquee { animation: marquee-scroll 40s linear infinite; }
+        .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+        .delay-900 { animation-delay: 0.9s; }
+
+        .scroll-reveal { opacity: 0; transform: translateY(30px); filter: blur(8px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .scroll-reveal-left { opacity: 0; transform: translateX(-40px); filter: blur(8px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .scroll-reveal-left.visible { opacity: 1; transform: translateX(0); filter: blur(0); }
+        .scroll-reveal-right { opacity: 0; transform: translateX(40px); filter: blur(8px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .scroll-reveal-right.visible { opacity: 1; transform: translateX(0); filter: blur(0); }
+
+        .skill-bar-fill { stroke-dasharray: 283; stroke-dashoffset: 283; transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .skill-bar-fill.filled { stroke-dashoffset: var(--offset); }
+
+        .portfolio-item { transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .portfolio-item.hidden-item { opacity: 0; transform: scale(0.8); position: absolute; pointer-events: none; }
+        .portfolio-item.visible-item { opacity: 1; transform: scale(1); position: relative; pointer-events: auto; }
+
+        .toast {
+            transform: translateY(100px); opacity: 0;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        .magnetic-btn { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+        .noise-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        .gradient-mesh {
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(198,249,31,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(198,249,31,0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(100,100,100,0.03) 0%, transparent 50%);
+        }
+
+        .bg-pink-grey {
+            background: linear-gradient(135deg, #f5c2d4 0%, #b8b8b8 50%, #e8d4e8 100%);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        body {
+            animation: fadeIn 1s ease-in-out;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend:  {
+                    colors: {
+                        accent: 'WHITE',
+                        dark: '#05080A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FFF8F0] text-dark antialiased overflow-x-hidden">
+
+    <!-- Noise Overlay -->
+    <div class="fixed inset-0 noise-overlay pointer-events-none z-50"></div>
+
+    <!-- Navigation -->
+   ....... <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 bg-black transition-all duration-500">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 bg-accent rounded-sm flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(198,249,31,0.3)] transition-all duration-300">
+                        <span class="text-black font-bold text-sm font-geist">FB</span>
+                    </div>
+                    <span class="text-white font-medium text-sm tracking-wide hidden sm:block">FASHION BOUTIQUE</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center">
+                    <div class="flex items-center bg-black border border-white/[0.2] rounded-full px-1.5 py-1.5">
+                        <a href="#about" class="nav-link px-4 py-1.5 text-xs font-medium tracking-wide text-white hover:bg-white/[0.1] rounded-full transition-all duration-300">About</a>
+                        <a href="#services" class="nav-link px-4 py-1.5 text-xs font-medium tracking-wide text-white hover:bg-white/[0.1] rounded-full transition-all duration-300">Services</a>
+                        <a href="#work" class="nav-link px-4 py-1.5 text-xs font-medium tracking-wide text-white hover:bg-white/[0.1] rounded-full transition-all duration-300">Work</a>
+                        <a href="#process" class="nav-link px-4 py-1.5 text-xs font-medium tracking-wide text-white hover:bg-white/[0.1] rounded-full transition-all duration-300">Process</a>
+                        <a href="#testimonials" class="nav-link px-4 py-1.5 text-xs font-medium tracking-wide text-white hover:bg-white/[0.1] rounded-full transition-all duration-300">Reviews</a>
+                        <a href="#pricing" class="nav-link px-4 py-1.5 text-xs font-medium tracking-wide text-white hover:bg-white/[0.1] rounded-full transition-all duration-300">Pricing</a>
+                    </div>
+                </div>
+
+                <!-- CTA + Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:flex items-center gap-2 bg-white text-black px-5 py-2 rounded-full text-xs font-medium tracking-wide hover:bg-slate-100 transition-colors duration-300 group">
+                        Let's Talk
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"></i>
+                    </a>
+                    <button id="mobile-toggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-white/10 hover:bg-black/5 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden fixed inset-0 top-16 bg-dark/95 backdrop-blur-xl z-30 -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+            <div class="flex flex-col items-center justify-center h-full gap-6">
+                <a href="#about" class="mobile-link text-3xl font-light tracking-tight text-slate-300 hover:text-accent transition-colors">About</a>
+                <a href="#services" class="mobile-link text-3xl font-light tracking-tight text-slate-300 hover:text-accent transition-colors">Services</a>
+                <a href="#work" class="mobile-link text-3xl font-light tracking-tight text-slate-300 hover:text-accent transition-colors">Work</a>
+                <a href="#process" class="mobile-link text-3xl font-light tracking-tight text-slate-300 hover:text-accent transition-colors">Process</a>
+                <a href="#testimonials" class="mobile-link text-3xl font-light tracking-tight text-slate-300 hover:text-accent transition-colors">Reviews</a>
+                <a href="#pricing" class="mobile-link text-3xl font-light tracking-tight text-slate-300 hover:text-accent transition-colors">Pricing</a>
+                <a href="#contact" class="mobile-link mt-4 bg-white text-black px-8 py-3 rounded-full text-sm font-medium tracking-wide">Let's Talk</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center gradient-mesh">
+        <!-- Decorative Elements -->
+        <div class="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-accent/[0.03] rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 left-1/6 w-[300px] h-[300px] bg-accent/[0.02] rounded-full blur-[80px] pointer-events-none"></div>
+
+        <!-- Spinning Ring -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] lg:w-[800px] lg:h-[800px] pointer-events-none opacity-10">
+            <div class="animate-spin-slow w-full h-full rounded-full border border-dashed border-white/20"></div>
+        </div>
+
+        <div class="max-w-screen-2xl mx-auto px-6 w-full pt-32 pb-20">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-8">
+                    <!-- Badge -->
+                    <div class="animate-reveal inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5">
+                        <span class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400">Available for Projects</span>
+                    </div>
+
+                    <!-- Heading -->
+                    <h1 class="animate-reveal delay-100 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-light tracking-tighter leading-[1.05]">
+                        
+                        <span class="relative inline-block">
+                            <span class="relative z-10">BRING</span>
+                            <span class="absolute bottom-2 left-0 right-0 h-3 bg-accent/20 -z-0"></span>
+                        </span>
+                        <br>
+                         STYLE AND CONFIDENCE TOGETHER IN EVERY OUTFIT WITH.
+
+                        <span class="text-accent">FASHION BOUTIQUE</span>
+                    </h1>
+
+                    <!-- Subtext -->
+                    <p class="animate-reveal delay-200 text-lg font-light text-slate-400 leading-relaxed max-w-xl">
+                        STYLE THAT SPEAKS FOR YOU, WITH CONFIDENCE, ELEGANCE, AND A TOUCH OF MODERN LUXURY IN EVERY DETAIL.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="animate-reveal delay-300 flex flex-wrap items-center gap-4">
+                        <a href="#work" class="magnetic-btn group inline-flex items-center gap-3 bg-accent text-black px-7 py-3.5 rounded-full text-xs font-semibold tracking-wide hover:shadow-[0_0_30px_rgba(198,249,31,0.3)] transition-all duration-300">
+                            View My Work
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"></i>
+                        </a>
+                        <a href="#contact" class="magnetic-btn group inline-flex items-center gap-3 border border-white/15 text-black px-7 py-3.5 rounded-full text-xs font-semibold tracking-wide hover:bg-black/5 transition-all duration-300">
+                            Download CV
+                            <i data-lucide="download" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+
+                    <!-- Mini Stats -->
+                    <div class="animate-reveal delay-400 flex items-center gap-8 pt-4">
+                        <div>
+                            <div class="text-2xl font-semibold font-geist" data-counter="1000">0</div>
+                            <div class="text-xs text-slate-500 mt-1">Projects Done</div>
+                        </div>
+                        <div class="w-px h-10 bg-black/10"></div>
+                        <div>
+                            <div class="text-2xl font-semibold font-geist" data-counter="20">0</div>
+                            <div class="text-xs text-slate-500 mt-1">Years Experience</div>
+                        </div>
+                        <div class="w-px h-10 bg-black/10"></div>
+                        <div>
+                            <div class="text-2xl font-semibold font-geist" data-counter="4000">0</div>
+                            <div class="text-xs text-slate-500 mt-1">Happy Clients</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Hero Image -->
+                <div class="lg:col-span-5 animate-reveal-scale delay-300">
+                    <div class="relative">
+                        <div class="relative rounded-2xl overflow-hidden border border-white/10 animate-pulse-glow">
+                            <img src="https://images.stockcake.com/public/5/6/4/564e22c0-98fe-4e6b-bd15-80377417dffb_large/elegant-boutique-interior-stockcake.jpg" alt="FB Fashion Boutique" class="w-full h-[400px] sm:h-[500px] lg:h-[600px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Floating Card 1 -->
+                        <div class="absolute -bottom-4 -left-4 sm:-left-8 bg-white border border-black/10 rounded-xl p-4 animate-float shadow-2xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="star" class="w-5 h-5 text-accent"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-black">5.0 Rating</div>
+                                    <div class="text-xs text-slate-600">120+ Reviews</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card 2 -->
+                        <div class="absolute -top-4 -right-4 sm:-right-8 bg-white border border-black/10 rounded-xl p-4 animate-float" style="animation-delay: -3s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="award" class="w-5 h-5 text-accent"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-black">BEST OUTFITS.</div>
+                                    <div class="text-xs text-slate-600">ON SALE</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-reveal delay-700 flex flex-col items-center gap-2">
+            <span class="text-[10px] tracking-widest uppercase text-slate-600">Scroll</span>
+            <div class="w-5 h-8 border border-white/20 rounded-full flex items-start justify-center p-1">
+                <div class="w-1 h-2 bg-accent rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <div class="border-y border-white/[0.06] py-5 overflow-hidden">
+        <div class="animate-marquee flex items-center gap-8 whitespace-nowrap">
+            <span class="text-sm text-slate-600 font-medium tracking-wide">STYLE</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">ELEGANCE</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">CHIC</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">FASHION</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">LUXURY</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">TREND</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">GLAM</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">COUTURE</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">VOGUE</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">AURA</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">CHARM</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">GRACE</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">GLOW</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">CLASS</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">ELITE</span>
+            <span class="text-accent/40">✦</span>
+            <span class="text-sm text-slate-600 font-medium tracking-wide">PREMIUM</span>
+            <span class="text-accent/40">✦</span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 lg:py-32 relative">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-16 items-start">
+                <!-- Left -->
+                <div class="lg:col-span-5 scroll-reveal-left">
+                    <div class="sticky top-32">
+                        <div class="inline-flex items-center gap-2 mb-6">
+                            <div class="w-8 h-px bg-accent"></div>
+                            <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">About Me</span>
+                        </div>
+                        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.1]">
+                            Crafting digital
+                            <br><span class="text-slate-500">since 2016</span>
+                        </h2>
+
+                        <!-- Portrait -->
+                        <div class="mt-10 relative rounded-xl overflow-hidden border border-white/10">
+                            <img src="https://picsum.photos/seed/freelance-about-studio/600/700.jpg" alt="Studio" class="w-full h-[350px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="text-xs text-slate-400">Based in</div>
+                                <div class="text-sm font-medium">San Francisco, CA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="scroll-reveal" style="transition-delay: 0.1s;">
+                        <p class="text-lg font-light text-slate-300 leading-relaxed">
+                            STYLE THAT SPEAKS FOR YOU WITH CONFIDENCE AND ELEGANCE.
+WHERE EVERY OUTFIT REFLECTS MODERN TRENDS AND TIMELESS BEAUTY.
+FASHION BOUTIQUE BRINGS YOU QUALITY, CLASS, AND UNIQUE STYLE IN EVERY DETAIL.
+                        </p>
+                    </div>
+                    <div class="scroll-reveal" style="transition-delay: 0.2s;">
+                        <p class="text-lg font-light text-slate-400 leading-relaxed">
+                            DISCOVER FASHION THAT DEFINES YOUR PERSONALITY AND STYLE.
+EACH PIECE IS DESIGNED TO BRING OUT CONFIDENCE AND GRACE.
+STEP INTO FASHION BOUTIQUE AND EXPERIENCE TRUE ELEGANCE EVERY DAY.
+                        </p>
+                    </div>
+                    <div class="scroll-reveal" style="transition-delay: 0.3s;">
+                        <p class="text-lg font-light text-slate-400 leading-relaxed">
+                             UNLEASH YOUR STYLE WITH OUTFITS THAT MAKE A LASTING IMPRESSION.
+CRAFTED WITH CARE TO BLEND COMFORT, QUALITY, AND MODERN DESIGN.
+FASHION BOUTIQUE HELPS YOU STAND OUT WITH CONFIDENCE EVERY DAY.
+                        </p>
+                    </div>
+
+                    <!-- Core Values -->
+                    <div class="grid sm:grid-cols-2 gap-6 pt-8">
+                        <div class="scroll-reveal border border-white/[0.06] rounded-xl p-6 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.3s;">
+                            <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                                <i data-lucide="target" class="w-5 h-5 text-accent"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold mb-2">Purpose-Driven</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">Every decision is backed by strategy and user research, not trends.</p>
+                        </div>
+                        <div class="scroll-reveal border border-white/[0.06] rounded-xl p-6 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.4s;">
+                            <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                                <i data-lucide="zap" class="w-5 h-5 text-accent"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold mb-2">Performance First</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">Lightning-fast load times and smooth interactions are non-negotiable.</p>
+                        </div>
+                        <div class="scroll-reveal border border-white/[0.06] rounded-xl p-6 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.5s;">
+                            <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                                <i data-lucide="gem" class="w-5 h-5 text-accent"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold mb-2">Pixel Perfect</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">Obsessive attention to detail in every component and interaction.</p>
+                        </div>
+                        <div class="scroll-reveal border border-white/[0.06] rounded-xl p-6 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.6s;">
+                            <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                                <i data-lucide="handshake" class="w-5 h-5 text-accent"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold mb-2">True Partner</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">I embed into your team like a full-time member, not an outsider.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="scroll-reveal pt-4" style="transition-delay: 0.7s;">
+                        <div class="text-[10px] font-semibold tracking-widest uppercase text-slate-600 mb-4">Tools I Use</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">CLASSY</span>
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">TRENDY</span>
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">MODERN</span>
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">USER-FOCUSED</span>
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">PERFORMANCE</span>
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">COLLABORATIVE</span>
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">INNOVATIVE</span>
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">FASHIONISTA</span>
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">TECHNICAL</span>
+                            <span class="px-3 py-1.5 text-xs text-slate-400 border border-white/[0.06] rounded-full">CREATIVE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 lg:py-32 relative border-t border-white/[0.06]">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-accent/[0.02] rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-screen-2xl mx-auto px-6 relative">
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-20 scroll-reveal">
+                <div class="inline-flex items-center gap-2 mb-6">
+                    <div class="w-8 h-px bg-accent"></div>
+                    <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">Services</span>
+                    <div class="w-8 h-px bg-accent"></div>
+                </div>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.1] mb-6">
+                    What I can do <span class="text-slate-500">for you</span>
+                </h2>
+                <p class="text-lg font-light text-slate-400 leading-relaxed">End-to-end services to take your project from idea to launch and beyond.</p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Service 1 -->
+                <div class="scroll-reveal group border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-all duration-500 relative overflow-hidden" style="transition-delay: 0.1s;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/[0.03] rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+                            <i data-lucide="palette" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">CUSTOM STYLES FOR YOU.</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">CUSTOM STYLE MADE JUST FOR YOU.
+PERFECT FIT WITH MODERN FASHION TOUCH.
+DESIGNS THAT MATCH YOUR PERSONALITY AND OCCASION.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>ELEGANCE</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>TREND & FASHION</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>LUXURY & STYLLISH</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="scroll-reveal group border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-all duration-500 relative overflow-hidden" style="transition-delay: 0.2s;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/[0.03] rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+                            <i data-lucide="code-2" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">BEST CLOTHES</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">DISCOVER THE PERFECT PIECES THAT DEFINE YOUR STYLE. FROM CASUAL TO FORMAL, WE HAVE EVERYTHING YOU NEED TO LOOK YOUR BEST.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Designer Outfits</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Exclusive Collections</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Personal Styling</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="scroll-reveal group border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-all duration-500 relative overflow-hidden" style="transition-delay: 0.3s;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/[0.03] rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+                            <i data-lucide="smartphone" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">FOR FASHION</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">STAY AHEAD OF THE CURVE WITH OUR LATEST FASHION TREND AND EXCLUSIVE COLLECTIONS.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>LATEST FASHION TREND</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>EXCLUSIVE COLLECTIONS</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>PERSONAL STYLING</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="scroll-reveal group border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-all duration-500 relative overflow-hidden" style="transition-delay: 0.4s;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/[0.03] rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+                            <i data-lucide="pen-tool" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">BRAND IDENTITY</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">CREATE A STRONG AND MEMORABLE BRAND PRESENCE WITH OUR COMPREHENSIVE BRAND IDENTITY SOLUTIONS.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Logo & Visual Identity</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Brand Guidelines</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Brand Strategy</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="scroll-reveal group border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-all duration-500 relative overflow-hidden" style="transition-delay: 0.5s;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/[0.03] rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+                            <i data-lucide="shopping-cart" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">LUXURY FASHION</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">LUXURY STYLE THAT DEFINES MODERN FASHION WITH CLASS AND CONFIDENCE..</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Shopify / Custom</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Payment Integration</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>CRO Optimization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="scroll-reveal group border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-all duration-500 relative overflow-hidden" style="transition-delay: 0.6s;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/[0.03] rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+                            <i data-lucide="trending-up" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">PREMIUM STYLE</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">PREMIUM STYLE THAT BRINGS LUXURY, QUALITY, AND MODERN FASHION TOGETHER.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Technical SEO</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Core Web Vitals</li>
+                            <li class="flex items-center gap-2 text-xs text-slate-500"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>Analytics Setup</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="py-24 lg:py-32 border-t border-white/[0.06]">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left -->
+                <div class="scroll-reveal-left">
+                    <div class="inline-flex items-center gap-2 mb-6">
+                        <div class="w-8 h-px bg-accent"></div>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">Skills</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.1] mb-6">
+                         <span class="text-slate-500">EXPERTISE</span>
+                    </h2>
+                    <p class="text-lg font-light text-slate-400 leading-relaxed mb-8">
+                            UNLEASH YOUR STYLE WITH OUTFITS THAT MAKE A LASTING IMPRESSION.
+                    <a href="#contact" class="group inline-flex items-center gap-2 text-sm text-accent hover:text-accent/80 transition-colors">
+                        CHEACK OUT MORE
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Right - Circular Skills -->
+                <div class="scroll-reveal-right">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+                        <!-- Skill 1 -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative w-24 h-24">
+                                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="4"/>
+                                    <circle class="skill-bar-fill" cx="50" cy="50" r="45" fill="none" stroke="#e91e63" stroke-width="4" stroke-linecap="round" style="--offset: 28;"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-sm font-semibold font-geist">90%</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-400 mt-3">FASHIONING</span>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative w-24 h-24">
+                                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="4"/>
+                                    <circle class="skill-bar-fill" cx="50" cy="50" r="45" fill="none" stroke="#e91e63" stroke-width="4" stroke-linecap="round" style="--offset: 42;"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-sm font-semibold font-geist">85%</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-400 mt-3">DESIGN</span>
+                        </div>
+                        <!-- Skill 3 -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative w-24 h-24">
+                                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="4"/>
+                                    <circle class="skill-bar-fill" cx="50" cy="50" r="45" fill="none" stroke="#e91e63" stroke-width="4" stroke-linecap="round" style="--offset: 35;"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-sm font-semibold font-geist">88%</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-400 mt-3">STITCHING</span>
+                        </div>
+                        <!-- Skill 4 -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative w-24 h-24">
+                                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="4"/>
+                                    <circle class="skill-bar-fill" cx="50" cy="50" r="45" fill="none" stroke="#e91e63" stroke-width="4" stroke-linecap="round" style="--offset: 56;"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-sm font-semibold font-geist">80%</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-400 mt-3">TAILORING</span>
+                        </div>
+                        <!-- Skill 5 -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative w-24 h-24">
+                                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="4"/>
+                                    <circle class="skill-bar-fill" cx="50" cy="50" r="45" fill="none" stroke="#e91e63" stroke-width="4" stroke-linecap="round" style="--offset: 70;"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-sm font-semibold font-geist">75%</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-400 mt-3">CURATION</span>
+                        </div>
+                        <!-- Skill 6 -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative w-24 h-24">
+                                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="4"/>
+                                    <circle class="skill-bar-fill" cx="50" cy="50" r="45" fill="none" stroke="#e91e63" stroke-width="4" stroke-linecap="round" style="--offset: 20;"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-sm font-semibold font-geist">93%</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-400 mt-3">PROFESSIONAL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Work Section -->
+    <section id="work" class="py-24 lg:py-32 border-t border-white/[0.06]">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-16 scroll-reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 mb-6">
+                        <div class="w-8 h-px bg-accent"></div>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">FEATURED WORKS</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.1]">
+                        SAMPLE <span class="text-slate-500"> DESIGNS</span>
+                    </h2>
+                </div>
+                <!-- Filter Tabs -->
+                <div class="flex items-center gap-1 bg-black/[0.03] border border-white/[0.06] rounded-full p-1">
+                    <button class="filter-btn active px-4 py-1.5 text-xs font-medium tracking-wide rounded-full transition-all duration-300" data-filter="all">All</button>
+                    <button class="filter-btn px-4 py-1.5 text-xs font-medium tracking-wide rounded-full transition-all duration-300 text-slate-500" data-filter="web">Web</button>
+                    <button class="filter-btn px-4 py-1.5 text-xs font-medium tracking-wide rounded-full transition-all duration-300 text-slate-500" data-filter="app">Apps</button>
+                    <button class="filter-btn px-4 py-1.5 text-xs font-medium tracking-wide rounded-full transition-all duration-300 text-slate-500" data-filter="brand">Branding</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div id="portfolio-grid" class="grid md:grid-cols-2 gap-4">
+                <!-- Project 1 -->
+                <div class="portfolio-item visible-item group relative rounded-2xl overflow-hidden border border-white/[0.06] cursor-pointer" data-category="web">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="https://subhvastra.in/cdn/shop/files/WhatsAppImage2023-10-23at5.51.50PM_800x.jpg?v=1703674609" alt="SaaS Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-accent/10 text-accent rounded-full">Web</span>
+                            <span class="text-xs text-slate-500">2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-1 text-white">BEST CLOTHING</h3>
+                    </div>
+                    <div class="absolute top-4 right-4 w-10 h-10 bg-black/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item visible-item group relative rounded-2xl overflow-hidden border border-white/[0.06] cursor-pointer" data-category="brand">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="https://cdn.shopify.com/s/files/1/2337/7003/files/Kurti_e45b620e-b790-4ecf-94d7-16d19040d363.png?v=1706941874" alt="Luxury Brand" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-accent/10 text-accent rounded-full">Branding</span>
+                            <span class="text-xs text-slate-500">2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-1 text-white">LUXURY</h3>
+                        <p class="text-sm text-slate-400">
+                    </div>
+                    <div class="absolute top-4 right-4 w-10 h-10 bg-black/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="portfolio-item visible-item group relative rounded-2xl overflow-hidden border border-white/[0.06] cursor-pointer" data-category="app">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="https://4andcostore.com/cdn/shop/files/138A5471.jpg?v=1741903674&width=1600" alt="Fitness App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-accent/10 text-accent rounded-full">App</span>
+                            <span class="text-xs text-slate-500">2023</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-1 text-white">ELEGANT</h3>
+                        <p class="text-sm text-slate-400">
+                    </div>
+                    <div class="absolute top-4 right-4 w-10 h-10 bg-black/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="portfolio-item visible-item group relative rounded-2xl overflow-hidden border border-white/[0.06] cursor-pointer" data-category="web">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="https://i.pinimg.com/474x/45/bb/c9/45bbc9076dea94a520a3dbf441e15f67.jpg" alt="E-Commerce" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-accent/10 text-accent rounded-full">Web</span>
+                            <span class="text-xs text-slate-500">2023</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-1 text-white">CLASSY</h3>
+                        <p class="text-sm text-slate-400">
+                    </div>
+                    <div class="absolute top-4 right-4 w-10 h-10 bg-black/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="portfolio-item visible-item group relative rounded-2xl overflow-hidden border border-white/[0.06] cursor-pointer" data-category="brand">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="https://www.pluchdesigns.com/cdn/shop/files/E2B537E5-A4CD-4112-AFC3-DA094A4BD46B.png?v=1756125506&width=500" alt="Restaurant Branding" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-accent/10 text-accent rounded-full">Branding</span>
+                            <span class="text-xs text-slate-500">2023</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-1 text-white">HIGH QUALITY</h3>
+                        <p class="text-sm text-slate-400">
+                    </div>
+                    <div class="absolute top-4 right-4 w-10 h-10 bg-black/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="portfolio-item visible-item group relative rounded-2xl overflow-hidden border border-white/[0.06] cursor-pointer" data-category="app">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="https://i.ytimg.com/vi/KdxvBcuUumw/oar2.jpg?sqp=-oaymwEYCOADENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLDVBSPTI34mKNYwpZajHQIFhvUy7A&usqp=CCk" alt="Travel App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-accent/10 text-accent rounded-full">App</span>
+                            <span class="text-xs text-slate-500">2023</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-1 text-white">TRENDY</h3>
+                        <p class="text-sm text-slate-400">
+                    </div>
+                    <div class="absolute top-4 right-4 w-10 h-10 bg-black/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 lg:py-32 border-t border-white/[0.06] relative">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-20 scroll-reveal">
+                <div class="inline-flex items-center gap-2 mb-6">
+                    <div class="w-8 h-px bg-accent"></div>
+                    <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">Process</span>
+                    <div class="w-8 h-px bg-accent"></div>
+                </div>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.1] mb-6">
+                    How I <span class="text-slate-500">work</span>
+                </h2>
+                <p class="text-lg font-light text-slate-400 leading-relaxed">UNDERSTANDING CUSTOMER STYLE, TRENDS, AND OCCASION NEEDS.
+RESEARCHING MODERN FASHION IDEAS TO CREATE UNIQUE DESIGNS.
+PLANNING COLLECTIONS THAT COMBINE STYLE, QUALITY, AND COMFORT.</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Vertical Line -->
+                <div class="absolute left-6 lg:left-1/2 top-0 bottom-0 w-px bg-black/[0.06]"></div>
+
+                <!-- Step 1 -->
+                <div class="scroll-reveal relative flex flex-col lg:flex-row items-start gap-8 lg:gap-16 mb-16">
+                    <div class="lg:w-1/2 lg:text-right lg:pr-16">
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">Phase 01</span>
+                        <h3 class="text-2xl font-semibold mt-2 mb-3">Discovery & Strategy</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">ANALYZING CURRENT FASHION TRENDS TO CREATE MODERN AND UNIQUE DESIGNS.
+UNDERSTANDING CLIENT NEEDS TO DELIVER PERFECT STYLE AND FIT.
+PLANNING CREATIVE COLLECTIONS THAT BLEND ELEGANCE, COMFORT, AND QUALITY.</p>
+                    </div>
+                    <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-12 h-12 bg-dark border-2 border-accent rounded-full flex items-center justify-center z-10">
+                        <span class="text-accent font-bold text-sm font-geist">01</span>
+                    </div>
+                    <div class="lg:w-1/2 lg:pl-16 pl-16 lg:pl-16">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs text-slate-500 border border-white/[0.06] rounded-full">Stakeholder Interviews</span>
+                            <span class="px-3 py-1 text-xs text-slate-500 border border-white/[0.06] rounded-full">User Research</span>
+                            <span class="px-3 py-1 text-xs text-slate-500 border border-white/[0.06] rounded-full">Competitive Analysis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="scroll-reveal relative flex flex-col lg:flex-row items-start gap-8 lg:gap-16 mb-16">
+                    <div class="lg:w-1/2 lg:text-right lg:pr-16 lg:order-1 order-1">
+                        <div class="flex flex-wrap gap-2 lg:justify-end">
+                            <span class="px-3 py-1 text-xs text-slate-500 border border-white/[0.06] rounded-full">Wireframes</span>
+                            <span class="px-3 py-1 text-xs text-slate-500 border border-white/[0.06] rounded-full">Visual Design</span>
+                            <span class="px-3 py-1 text-xs text-slate-500 border border-white/[0.06] rounded-full">Prototyping</span>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-12 h-12 bg-dark border-2 border-accent rounded-full flex items-center justify-center z-10">
+                        <span class="text-accent font-bold text-sm font-geist">02</span>
+                    </div>
+                    <div class="lg:w-1/2 lg:pl-16 pl-16 lg:order-2 order-2">
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">Phase 02</span>
+                        <h3 class="text-2xl font-semibold mt-2 mb-3">Design & Prototype</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">CREATE UNIQUE FASHION DESIGNS WITH MODERN AND CREATIVE IDEAS.
+DEVELOP PROTOTYPES TO PERFECT FIT, STYLE, AND QUALITY BEFORE FINAL STITCHING.
+BRING DESIGNS TO LIFE WITH DETAIL, PRECISION, AND PROFESSIONAL CRAFTSMANSHIP.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="scroll-reveal relative flex flex-col lg:flex-row items-start gap-8 lg:gap-16 mb-16">
+                    <div class="lg:w-1/2 lg:text-right lg:pr-16">
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">Phase 03</span>
+                        <h3 class="text-2xl font-semibold mt-2 mb-3">Testing</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">CHECKING FIT, QUALITY, AND FINISH TO ENSURE PERFECT DESIGN STANDARDS.
+TESTING FABRIC DURABILITY AND COMFORT FOR EVERYDAY WEAR.
+MAKING SURE EVERY PIECE MEETS HIGH FASHION AND STITCHING QUALITY.</p>
+                    </div>
+                    <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-12 h-12 bg-dark border-2 border-accent rounded-full flex items-center justify-center z-10">
+                        <span class="text-accent font-bold text-sm font-geist">03</span>
+                    </div>
+                    <div class="lg:w-1/2 lg:pl-16 pl-16">
+                        
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="scroll-reveal relative flex flex-col lg:flex-row items-start gap-8 lg:gap-16">
+                    <div class="lg:w-1/2 lg:text-right lg:pr-16 lg:order-1 order-1">
+                    </div>
+                    <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-12 h-12 bg-dark border-2 border-accent rounded-full flex items-center justify-center z-10">
+                        <span class="text-accent font-bold text-sm font-geist">04</span>
+                    </div>
+                    <div class="lg:w-1/2 lg:pl-16 pl-16 lg:order-2 order-2">
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">Phase 04</span>
+                        <h3 class="text-2xl font-semibold mt-2 mb-3">Launch & Growth</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">LAUNCHING NEW FASHION COLLECTIONS WITH CONFIDENCE AND STYLE.
+GROWING THE BRAND THROUGH QUALITY DESIGNS AND CUSTOMER SATISFACTION.
+EXPANDING REACH BY BRINGING MODERN AND TRENDY OUTFITS TO EVERYONE.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 lg:py-32 border-t border-white/[0.06] relative overflow-hidden">
+        <div class="absolute top-1/2 left-0 w-[500px] h-[500px] bg-accent/[0.02] rounded-full blur-[120px] pointer-events-none -translate-y-1/2"></div>
+
+        <div class="max-w-screen-2xl mx-auto px-6 relative">
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-reveal">
+                <div class="inline-flex items-center gap-2 mb-6">
+                    <div class="w-8 h-px bg-accent"></div>
+                    <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">Testimonials</span>
+                    <div class="w-8 h-px bg-accent"></div>
+                </div>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.1]">
+                    Client <span class="text-slate-500">reviews</span>
+                </h2>
+            </div>
+
+            <!-- Testimonial Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Testimonial 1 -->
+                <div class="scroll-reveal border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-1 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-6">"THIS IS A GOOD QUALITY BOUTIQUE WITH PERFECT FIT AND MODERN DESIGNS.
+I AM REALLY SATISFIED WITH THE STITCHING AND FABRIC QUALITY.
+HIGHLY RECOMMENDED FOR EVERYONE LOOKING FOR STYLISH AND CUSTOM OUTFITS.."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/client-sarah-ceo/80/80.jpg" alt="Sarah Chen" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-medium">Sarah Chen</div>
+                            <div class="text-xs text-slate-500">CEO, TechFlow Inc.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="scroll-reveal border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-1 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-6">GREAT QUALITY OUTFITS WITH PERFECT STITCHING AND TRENDY DESIGNS.
+VERY PROFESSIONAL SERVICE AND ON-TIME DELIVERY.
+I AM VERY HAPPY WITH MY PURCHASE AND WILL SHOP AGAIN.</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/client-marcus-cto/80/80.jpg" alt="Marcus Rivera" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-medium">Marcus Rivera</div>
+                            <div class="text-xs text-slate-500">CTO, NovaPay</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="scroll-reveal border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.3s;">
+                    <div class="flex items-center gap-1 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-6">AMAZING QUALITY WITH PERFECT FIT AND BEAUTIFUL DESIGN.
+VERY GOOD CUSTOMER SERVICE AND QUICK RESPONSE.
+FULLY SATISFIED AND HIGHLY RECOMMENDED FOR EVERYONE.</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/client-emma-founder/80/80.jpg" alt="Emma Larsson" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-medium">Emma Larsson</div>
+                            <div class="text-xs text-slate-500">Founder, Sakura Group</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="scroll-reveal border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.4s;">
+                    <div class="flex items-center gap-1 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-6">OUTSTANDING QUALITY, PERFECT FIT, AND VERY STYLISH DESIGN.
+GREAT CUSTOMER SERVICE AND FAST DELIVERY.
+HIGHLY RECOMMENDED FOR EVERY OCCASION.</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/client-james-vp/80/80.jpg" alt="James Park" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-medium">James Park</div>
+                            <div class="text-xs text-slate-500">VP Product, FitWell</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="scroll-reveal border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.5s;">
+                    <div class="flex items-center gap-1 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-6">VERY IMPRESSED WITH THE OVERALL QUALITY, PERFECT FIT, AND BEAUTIFUL MODERN DESIGN.
+THE STITCHING IS VERY NEAT AND THE FABRIC FEELS PREMIUM AND COMFORTABLE.
+GREAT CUSTOMER SERVICE AND TIMELY DELIVERY MADE THE EXPERIENCE EVEN BETTER.</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/client-lisa-cmo/80/80.jpg" alt="Lisa Thompson" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-medium">Lisa Thompson</div>
+                            <div class="text-xs text-slate-500">CMO, Elevate Agency</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="scroll-reveal border border-white/[0.06] rounded-2xl p-8 hover:bg-black/[0.02] transition-colors duration-300" style="transition-delay: 0.6s;">
+                    <div class="flex items-center gap-1 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-6">HIGH QUALITY MATERIAL, PERFECT FIT, AND VERY ELEGANT DESIGN.
+EXCELLENT STITCHING WITH GREAT ATTENTION TO DETAIL.
+VERY SATISFIED WITH THE SERVICE AND OVERALL EXPERIENCE.</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/client-david-owner/80/80.jpg" alt="David Kim" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-medium">David Kim</div>
+                            <div class="text-xs text-slate-500">Owner, ModernShop</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 lg:py-32 border-t border-white/[0.06]">
+        <div class="max-w-3xl mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-16 scroll-reveal">
+                <div class="inline-flex items-center gap-2 mb-6">
+                    <div class="w-8 h-px bg-accent"></div>
+                    <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">FAQ</span>
+                    <div class="w-8 h-px bg-accent"></div>
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-light tracking-tighter leading-[1.1]">
+                    Common <span class="text-slate-500">questions</span>
+                </h2>
+            </div>
+
+            <!-- FAQ Items -->
+            <div class="space-y-2">
+                <div class="faq-item scroll-reveal border border-white/[0.06] rounded-xl overflow-hidden" style="transition-delay: 0.1s;">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-black/[0.02] transition-colors duration-300">
+                        <span class="text-sm font-medium pr-4">How is the quality?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-slate-500 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+                        <p class="px-6 pb-6 text-sm text-slate-400 leading-relaxed">Is it in stock?
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal border border-white/[0.06] rounded-xl overflow-hidden" style="transition-delay: 0.15s;">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-black/[0.02] transition-colors duration-300">
+                        <span class="text-sm font-medium pr-4">Is it in stock?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-slate-500 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+                        <p class="px-6 pb-6 text-sm text-slate-400 leading-relaxed">Yes — our boutique offers personalized styling and custom fittings for every customer. We stay in close contact through WhatsApp, phone, and in-store appointments to ensure every outfit matches your style and occasion.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal border border-white/[0.06] rounded-xl overflow-hidden" style="transition-delay: 0.2s;">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-black/[0.02] transition-colors duration-300">
+                        <span class="text-sm font-medium pr-4">Do you have bridal wear?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-slate-500 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+                        <p class="px-6 pb-6 text-sm text-slate-400 leading-relaxed">I typically work with a 40% upfront deposit, 30% at the design approval milestone, and 30% upon launch. For larger projects, we can discuss a monthly retainer structure. I accept bank transfers, Stripe, and Wise.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal border border-white/[0.06] rounded-xl overflow-hidden" style="transition-delay: 0.25s;">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-black/[0.02] transition-colors duration-300">
+                        <span class="text-sm font-medium pr-4">How can I order online?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-slate-500 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+                        <p class="px-6 pb-6 text-sm text-slate-400 leading-relaxed">Of course! I frequently embed into existing teams as a design + development resource. I'm comfortable with Git workflows, PR reviews, standups, and all the standard collaboration tools.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal border border-white/[0.06] rounded-xl overflow-hidden" style="transition-delay: 0.3s;">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-black/[0.02] transition-colors duration-300">
+                        <span class="text-sm font-medium pr-4">Is there any sale?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-slate-500 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+                        <p class="px-6 pb-6 text-sm text-slate-400 leading-relaxed">Yes, I offer monthly retainer packages for ongoing maintenance, updates, and new feature development. Most clients find this valuable to keep their products evolving and secure after launch.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal border border-white/[0.06] rounded-xl overflow-hidden" style="transition-delay: 0.35s;">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-black/[0.02] transition-colors duration-300">
+                        <span class="text-sm font-medium pr-4">What are the payment methods?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-slate-500 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+                        <p class="px-6 pb-6 text-sm text-slate-400 leading-relaxed">Do you have a size guide?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 lg:py-32 border-t border-white/[0.06] relative">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/[0.03] rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-screen-2xl mx-auto px-6 relative">
+            <div class="grid lg:grid-cols-12 gap-16">
+                <!-- Left -->
+                <div class="lg:col-span-5 scroll-reveal-left">
+                    <div class="inline-flex items-center gap-2 mb-6">
+                        <div class="w-8 h-px bg-accent"></div>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-accent">Contact</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.1] mb-6">
+                        Let's build<br>something <span class="text-black">great</span>
+                    </h2>
+                    <p class="text-lg font-light text-slate-400 leading-relaxed mb-10">
+                        Have a project in mind? I'd love to hear about it. Fill out the form or reach out directly — I respond within 24 hours.
+                    </p>
+
+                    <!-- Contact Info -->
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 border border-white/[0.06] rounded-xl flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 mb-0.5">Email</div>
+                                <div class="text-sm font-medium">HUSSAIN BOUTIQUE@gmail.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 border border-white/[0.06] rounded-xl flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 mb-0.5">Location</div>
+                                <div class="text-sm font-medium">NEAR HAMADIA MOSQUE</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 border border-white/[0.06] rounded-xl flex items-center justify-center">
+                                <i data-lucide="clock" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 mb-0.5">Response Time</div>
+                                <div class="text-sm font-medium">Within 24 hours</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Size Chart -->
+                    <div class="mt-10 p-8 bg-white/5 border border-white/[0.08] rounded-[2rem] shadow-lg shadow-black/5">
+                        <div class="text-sm font-semibold tracking-widest uppercase text-black mb-5">Size Chart</div>
+                        <ul class="space-y-4 text-base text-slate-300">
+                            <li><span class="font-semibold text-black">XS (Extra Small)</span> <span class="text-slate-500">→ Chest: 30–32 inches</span></li>
+                            <li><span class="font-semibold text-black">S (Small)</span> <span class="text-slate-500">→ Chest: 32–34 inches</span></li>
+                            <li><span class="font-semibold text-black">M (Medium)</span> <span class="text-slate-500">→ Chest: 34–36 inches</span></li>
+                            <li><span class="font-semibold text-black">L (Large)</span> <span class="text-slate-500">→ Chest: 36–38 inches</span></li>
+                            <li><span class="font-semibold text-black">XL (Extra Large)</span> <span class="text-slate-500">→ Chest: 38–40 inches</span></li>
+                            <li><span class="font-semibold text-black">XXL</span> <span class="text-slate-500">→ Chest: 40–42 inches</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex items-center gap-3 mt-10">
+                        <a href="#" class="w-10 h-10 border border-white/[0.06] rounded-full flex items-center justify-center hover:bg-black/5 hover:border-white/10 transition-all duration-300">
+                            <i data-lucide="twitter" class="w-4 h-4 text-slate-400"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-white/[0.06] rounded-full flex items-center justify-center hover:bg-black/5 hover:border-white/10 transition-all duration-300">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-slate-400"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-white/[0.06] rounded-full flex items-center justify-center hover:bg-black/5 hover:border-white/10 transition-all duration-300">
+                            <i data-lucide="github" class="w-4 h-4 text-slate-400"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-white/[0.06] rounded-full flex items-center justify-center hover:bg-black/5 hover:border-white/10 transition-all duration-300">
+                            <i data-lucide="dribbble" class="w-4 h-4 text-slate-400"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-white/[0.06] rounded-full flex items-center justify-center hover:bg-black/5 hover:border-white/10 transition-all duration-300">
+                            <i data-lucide="instagram" class="w-4 h-4 text-slate-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right - Form -->
+                <div class="lg:col-span-7 scroll-reveal-right">
+                    <form id="contact-form" class="border border-white/[0.06] rounded-2xl p-8 lg:p-10 space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs text-slate-500 mb-2 font-medium">Full Name *</label>
+                                <input type="text" required placeholder="NAME" class="w-full bg-black/[0.03] border border-white/[0.06] rounded-xl px-4 py-3 text-sm text-black placeholder:text-slate-600 focus:outline-none focus:border-accent/50 transition-colors duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-500 mb-2 font-medium">Email *</label>
+                                <input type="email" required placeholder="G MAIL" class="w-full bg-black/[0.03] border border-white/[0.06] rounded-xl px-4 py-3 text-sm text-black placeholder:text-slate-600 focus:outline-none focus:border-accent/50 transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 mb-2 font-medium">Company</label>
+                            <input type="text" placeholder="Your Company Name" class="w-full bg-black/[0.03] border border-white/[0.06] rounded-xl px-4 py-3 text-sm text-black placeholder:text-slate-600 focus:outline-none focus:border-accent/50 transition-colors duration-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 mb-2 font-medium">Budget Range</label>
+                            <select class="w-full bg-black/[0.03] border border-white/[0.06] rounded-xl px-4 py-3 text-sm text-slate-400 focus:outline-none focus:border-accent/50 transition-colors duration-300 appearance-none cursor-pointer">
+                                <option value="">Select a range</option>
+                                <option value="2k-5k">$2,500 – $5,000</option>
+                                <option value="5k-10k">$5,000 – $10,000</option>
+                                <option value="10k-25k">$10,000 – $25,000</option>
+                                <option value="25k+">$25,000+</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 mb-2 font-medium">Project Details *</label>
+                            <textarea required rows="5" placeholder="Tell me about your project, goals, and timeline..." class="w-full bg-black/[0.03] border border-white/[0.06] rounded-xl px-4 py-3 text-sm text-black placeholder:text-slate-600 focus:outline-none focus:border-accent/50 transition-colors duration-300 resize-none"></textarea>
+                        </div>
+                        <div class="flex items-center justify-between gap-4 pt-2">
+                            <p class="text-xs text-slate-600">I'll respond within 24 hours.</p>
+                            <button type="submit" class="group inline-flex items-center gap-2 bg-accent text-black px-7 py-3 rounded-full text-xs font-semibold tracking-wide hover:shadow-[0_0_30px_rgba(198,249,31,0.3)] transition-all duration-300 flex-shrink-0">
+                                Send Message
+                                <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/[0.06] py-16">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 bg-accent rounded-sm flex items-center justify-center">
+                            <span class="text-black font-bold text-sm font-geist">FB</span>
+                        </div>
+                        <span class="text-black font-medium text-sm tracking-wide">Fashion Boutique</span>
+                    </a>
+                    <p class="text-sm text-slate-500 leading-relaxed max-w-sm mb-6">Premium boutique styling and tailoring with personalized fashion pieces for every occasion.</p>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-xs text-slate-500">CURRENTLY ACCEPTING NEW CLOTHING ORDERS</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <div class="text-[10px] font-semibold tracking-widest uppercase text-slate-600 mb-4">Navigation</div>
+                    <div class="space-y-3">
+                        <a href="#about" class="block text-sm text-slate-400 hover:text-black transition-colors">About</a>
+                        <a href="#services" class="block text-sm text-slate-400 hover:text-black transition-colors">Services</a>
+                        <a href="#work" class="block text-sm text-slate-400 hover:text-black transition-colors">Portfolio</a>
+                        <a href="#pricing" class="block text-sm text-slate-400 hover:text-black transition-colors">Pricing</a>
+                        <a href="#contact" class="block text-sm text-slate-400 hover:text-black transition-colors">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <div class="text-[10px] font-semibold tracking-widest uppercase text-slate-600 mb-4">Resources</div>
+                    <div class="space-y-3">
+                        <a href="#" class="block text-sm text-slate-400 hover:text-black transition-colors">Blog</a>
+                        <a href="#" class="block text-sm text-slate-400 hover:text-black transition-colors">Case Studies</a>
+                        <a href="#" class="block text-sm text-slate-400 hover:text-black transition-colors">Design Process</a>
+                        <a href="#" class="block text-sm text-slate-400 hover:text-black transition-colors">Privacy Policy</a>
+                        <a href="#" class="block text-sm text-slate-400 hover:text-black transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/[0.06]">
+                <p class="text-xs text-slate-600">&copy; 2026 FASHION BOUTIQUE. ALL RIGHTS RESERVED.</p>
+                <p class="text-xs text-slate-600">DESIGNED BY FASHION BOUTIQUE</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-8 right-8 z-50 bg-[#0B0F13] border border-accent/30 rounded-xl p-4 shadow-2xl flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+        </div>
+        <div>
+            <div class="text-sm font-medium">Message sent!</div>
+            <div class="text-xs text-slate-500">I'll get back to you within 24 hours.</div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="fixed bottom-8 left-8 z-40 w-11 h-11 bg-black/5 border border-white/10 rounded-full flex items-center justify-center opacity-0 translate-y-4 transition-all duration-300 hover:bg-accent hover:text-black hover:border-accent group">
+        <i data-lucide="arrow-up" class="w-4 h-4 group-hover:-translate-y-0.5 transition-transform"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const scroll = window.scrollY;
+            if (scroll > 100) {
+                navbar.style.background = 'rgba(255,255,255,0.85)';
+                navbar.style.backdropFilter = 'blur(24px)';
+                navbar.style.borderBottom = '1px solid rgba(0,0,0,0.06)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+                navbar.style.borderBottom = 'none';
+            }
+            lastScroll = scroll;
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+
+        mobileToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.style.transform = 'translateX(0)';
+            } else {
+                mobileMenu.style.transform = 'translateX(-100%)';
+            }
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.style.transform = 'translateX(-100%)';
+            });
+        });
+
+        // ===== SCROLL REVEAL =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Trigger skill bars
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.classList.add('filled');
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== COUNTER ANIMATION =====
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.counter);
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            entry.target.textContent = target + '+';
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = Math.floor(current) + '+';
+                        }
+                    }, 25);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-counter]').forEach(el => counterObserver.observe(el));
+
+        // ===== PORTFOLIO FILTER =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-accent', 'text-black');
+                    b.classList.add('text-slate-500');
+                });
+                btn.classList.add('active', 'bg-accent', 'text-black');
+                btn.classList.remove('text-slate-500');
+
+                const filter = btn.dataset.filter;
+
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden-item');
+                        item.classList.add('visible-item');
+                        item.style.display = '';
+                    } else {
+                        item.classList.add('hidden-item');
+                        item.classList.remove('visible-item');
+                        setTimeout(() => {
+                            if (item.classList.contains('hidden-item')) {
+                                item.style.display = 'none';
+                            }
+                        }, 500);
+                    }
+                });
+            });
+        });
+
+        // Set initial active filter style
+        document.querySelector('.filter-btn.active').classList.add('bg-accent', 'text-black');
+
+        // ===== FAQ ACCORDION =====
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const item = toggle.closest('.faq-item');
+                const content = item.querySelector('.faq-content');
+                const icon = toggle.querySelector('.faq-icon');
+                const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                // Close all
+                document.querySelectorAll('.faq-content').forEach(c => {
+                    c.style.maxHeight = '0px';
+                });
+                document.querySelectorAll('.faq-icon').forEach(i => {
+                    i.style.transform = 'rotate(0deg)';
+                });
+
+                // Open clicked if it was closed
+                if (!isOpen) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(45deg)';
+                }
+            });
+        });
+
+        // ===== CONTACT FORM =====
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            e.target.reset();
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.style.opacity = '1';
+                backToTop.style.transform = 'translateY(0)';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.transform = 'translateY(16px)';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== ACTIVE NAV LINK HIGHLIGHT =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 200;
+                if (window.scrollY >= top) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-black', 'bg-black/[0.05]');
+                link.classList.add('text-slate-400');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-black', 'bg-black/[0.05]');
+                    link.classList.remove('text-slate-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
